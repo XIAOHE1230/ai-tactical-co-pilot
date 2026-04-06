@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  font-family: 'Consolas', 'Courier New', 'Menlo', monospace;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #04060c; }
+::-webkit-scrollbar-thumb { background: #1e2d4a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #2a3f66; }
+
+/* ── 受伤红闪 ── */
+@keyframes damage-flash {
+  0%, 100% { background-color: transparent; }
+  25%, 65%  { background-color: rgba(239, 68, 68, 0.32); }
+}
+
+/* ── 治疗绿闪 ── */
+@keyframes heal-flash {
+  0%, 100% { background-color: transparent; }
+  25%, 65%  { background-color: rgba(74, 222, 128, 0.25); }
+}
+
+/* ── 目标高亮脉冲（用在卡片边框 glow） ── */
+@keyframes target-pulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(251, 146, 60, 0.5), 0 0 0px rgba(251,146,60,0); }
+  50%       { box-shadow: 0 0 22px rgba(251, 146, 60, 0.85), 0 0 40px rgba(251,146,60,0.25); }
+}
+@keyframes target-pulse-blue {
+  0%, 100% { box-shadow: 0 0 10px rgba(74, 222, 128, 0.4), 0 0 0px rgba(74,222,128,0); }
+  50%       { box-shadow: 0 0 22px rgba(74, 222, 128, 0.75), 0 0 40px rgba(74,222,128,0.2); }
+}
+
+/* ── 冻结光晕 ── */
+@keyframes freeze-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(34,211,238,0.3); }
+  50%       { box-shadow: 0 0 18px rgba(34,211,238,0.7), 0 0 30px rgba(34,211,238,0.15); }
+}
+
+/* ── 残血危险闪烁（用在卡片整体） ── */
+@keyframes danger-border {
+  0%, 100% { border-color: rgba(239,68,68,0.6); }
+  50%       { border-color: rgba(239,68,68,1); box-shadow: 0 0 12px rgba(239,68,68,0.5); }
+}
+
+/* ── 日志条目滑入 ── */
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── AI解析面板内容淡入 ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 执行阶段进度条动画 ── */
+@keyframes phase-fill {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+@layer utilities {
+  .animate-damage-flash  { animation: damage-flash 0.55s ease-in-out; }
+  .animate-heal-flash    { animation: heal-flash 0.55s ease-in-out; }
+  .animate-target-pulse  { animation: target-pulse 1.8s ease-in-out infinite; }
+  .animate-target-pulse-blue { animation: target-pulse-blue 1.8s ease-in-out infinite; }
+  .animate-freeze-pulse  { animation: freeze-pulse 2s ease-in-out infinite; }
+  .animate-danger-border { animation: danger-border 0.9s ease-in-out infinite; }
+  .animate-slide-in      { animation: slide-in 0.2s ease-out; }
+  .animate-fade-in       { animation: fade-in 0.35s ease-out; }
+  .animate-phase-fill    { animation: phase-fill 0.6s ease-out forwards; }
+
+  /* 战场网格背景纹理 */
+  .bg-battlefield {
+    background-color: #05080f;
+    background-image:
+      linear-gradient(rgba(30,45,80,0.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,45,80,0.15) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
