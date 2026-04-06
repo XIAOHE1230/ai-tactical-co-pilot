@@ -6,8 +6,18 @@
 
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { Unit, UnitStatus } from '@/lib/gameData'
+
+const AVATAR: Record<string, string> = {
+  warrior:     '/avatars/warrior.png',
+  mage:        '/avatars/mage.png',
+  healer:      '/avatars/healer.png',
+  boss:        '/avatars/boss.png',
+  elite_left:  '/avatars/elite_left.png',
+  elite_right: '/avatars/elite_right.png',
+}
 
 interface Props {
   unit:         Unit
@@ -68,23 +78,23 @@ export default function UnitCard({ unit, isSelectable, onClick }: Props) {
       : 'border-yellow-400/80 bg-yellow-950/20 ring-1 ring-yellow-500/40'
     animCls   = 'animate-target-pulse'
   } else if (isLowHp) {
-    borderCls = 'border-red-500/80 bg-red-950/30'
+    borderCls = 'border-red-500/80 bg-black/50'
     animCls   = 'animate-danger-border'
   } else if (isFrozen) {
-    borderCls = 'border-cyan-400/70 bg-cyan-950/20'
+    borderCls = 'border-cyan-400/70 bg-black/50'
     animCls   = 'animate-freeze-pulse'
   } else if (unit.isTarget) {
     if (isEnemy) {
-      borderCls = 'border-orange-400/90 bg-orange-950/20'
+      borderCls = 'border-orange-400/90 bg-black/50'
       animCls   = 'animate-target-pulse'
     } else {
-      borderCls = 'border-green-400/80 bg-green-950/20'
+      borderCls = 'border-green-400/80 bg-black/50'
       animCls   = 'animate-target-pulse-blue'
     }
   } else if (isTaunting) {
-    borderCls = 'border-red-600/60 bg-red-950/15'
+    borderCls = 'border-red-600/60 bg-black/50'
   } else {
-    borderCls = isEnemy ? 'border-red-900/40 bg-[#0f0808]/80' : 'border-blue-900/40 bg-[#080c18]/80'
+    borderCls = isEnemy ? 'border-red-900/40 bg-black/50' : 'border-blue-900/40 bg-black/50'
   }
 
   return (
@@ -118,34 +128,42 @@ export default function UnitCard({ unit, isSelectable, onClick }: Props) {
         </div>
       )}
 
-      <div className="p-2.5">
+      <div className="p-3 min-h-[110px] flex flex-col justify-between">
         {/* ── 单位标识 ── */}
-        <div className="flex items-center justify-between mb-2">
-          <div className="flex items-center gap-2">
-            <span className="text-xl leading-none">{unit.emoji}</span>
+        <div className="flex items-center justify-between mb-2.5">
+          <div className="flex items-center gap-2.5">
+            {/* 圆形头像 */}
+            <div className="relative w-14 h-14 flex-shrink-0 rounded-full overflow-hidden border-2 border-gray-700/60">
+              <Image
+                src={AVATAR[unit.id] ?? ''}
+                alt={unit.name}
+                fill
+                className="object-cover"
+                sizes="56px"
+              />
+            </div>
             <div>
-              <div className={`font-bold text-sm leading-tight ${isEnemy ? 'text-red-200' : 'text-blue-200'}`}>
+              <div className={`font-bold text-base leading-tight ${isEnemy ? 'text-red-200' : 'text-blue-200'}`}>
                 {unit.name}
               </div>
-              <div className="text-gray-600 text-[10px] leading-tight">{unit.role}</div>
+              <div className="text-gray-500 text-[11px] leading-tight mt-0.5">{unit.role}</div>
             </div>
           </div>
           {/* HP 百分比（右上角） */}
-          <div className={`text-xs font-bold tabular-nums ${getHpTextColor(hpPct)}`}>
+          <div className={`text-sm font-bold tabular-nums ${getHpTextColor(hpPct)}`}>
             {Math.round(hpPct * 100)}%
           </div>
         </div>
 
         {/* ── HP 条 ── */}
-        <div className="mb-2">
-          <div className="flex justify-between items-baseline mb-0.5">
-            <span className="text-[9px] text-gray-700 uppercase tracking-wider">HP</span>
-            <span className={`text-[10px] font-mono ${getHpTextColor(hpPct)}`}>
+        <div className="mb-2.5">
+          <div className="flex justify-between items-baseline mb-1">
+            <span className="text-[10px] text-gray-600 uppercase tracking-wider">HP</span>
+            <span className={`text-xs font-mono ${getHpTextColor(hpPct)}`}>
               {unit.hp}<span className="text-gray-700 font-normal">/{unit.maxHp}</span>
             </span>
           </div>
-          {/* 较高的 HP 条，视觉更清晰 */}
-          <div className="h-2 bg-gray-900/80 rounded-full overflow-hidden">
+          <div className="h-2.5 bg-gray-900/80 rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-500 ${getHpBarColor(hpPct)}`}
               style={{ width: `${Math.max(0, hpPct * 100)}%` }}
@@ -162,7 +180,7 @@ export default function UnitCard({ unit, isSelectable, onClick }: Props) {
                 <span
                   key={s}
                   className={[
-                    'inline-flex items-center gap-0.5 text-[10px] px-1.5 py-0.5 rounded font-medium leading-none',
+                    'inline-flex items-center gap-0.5 text-[11px] px-1.5 py-0.5 rounded font-medium leading-none',
                     cfg.bg, cfg.text,
                     s === 'low_hp' ? 'animate-pulse' : '',
                   ].join(' ')}
@@ -176,7 +194,7 @@ export default function UnitCard({ unit, isSelectable, onClick }: Props) {
 
         {/* ── 当前行动描述 ── */}
         {unit.currentAction && (
-          <div className="text-[10px] text-gray-500 truncate flex items-center gap-1 mt-0.5">
+          <div className="text-[11px] text-gray-500 truncate flex items-center gap-1 mt-1">
             <span className="text-gray-700">›</span>
             <span>{unit.currentAction}</span>
           </div>

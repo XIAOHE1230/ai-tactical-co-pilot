@@ -51,13 +51,22 @@ export default function BattleField({ units, activeCaseType, currentPhase, battl
   const isDefeat    = battlePhase === 'defeat'
 
   return (
-    <div className={[
-      'h-full flex flex-col rounded-lg border overflow-hidden bg-battlefield relative transition-all duration-500',
-      isEnemyTurn ? 'border-red-700/60'
-      : isVictory ? 'border-yellow-500/60'
-      : isDefeat  ? 'border-red-600/60'
-      : 'border-[#1a2540]',
-    ].join(' ')}>
+    <div
+      className={[
+        'h-full flex flex-col rounded-lg border overflow-hidden relative transition-all duration-500',
+        isEnemyTurn ? 'border-red-700/60'
+        : isVictory ? 'border-yellow-500/60'
+        : isDefeat  ? 'border-red-600/60'
+        : 'border-[#1a2540]',
+      ].join(' ')}
+      style={{
+        backgroundImage:    "url('/battle.png')",
+        backgroundSize:     'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      {/* ── 半透明黑色遮罩（确保文字可读）── */}
+      <div className="absolute inset-0 bg-black/60 pointer-events-none z-0" />
 
       {/* ── 胜负覆盖层 ── */}
       {(isVictory || isDefeat) && (
@@ -77,7 +86,7 @@ export default function BattleField({ units, activeCaseType, currentPhase, battl
 
       {/* ── 面板标题栏 ── */}
       <div className={[
-        'px-4 py-2 border-b bg-[#06090f]/90 flex items-center justify-between flex-shrink-0 transition-colors duration-300',
+        'relative z-10 px-4 py-2 border-b bg-black/60 flex items-center justify-between flex-shrink-0 transition-colors duration-300',
         isEnemyTurn ? 'border-red-900/60' : 'border-[#1a2540]',
       ].join(' ')}>
         <div className="flex items-center gap-2">
@@ -100,7 +109,7 @@ export default function BattleField({ units, activeCaseType, currentPhase, battl
         </div>
       </div>
 
-      <div className="flex-1 flex flex-col p-4 gap-3 overflow-hidden">
+      <div className="relative z-10 flex-1 flex flex-col p-4 gap-3 overflow-hidden">
 
         {/* ── 敌方区域 ── */}
         <div className="flex-1 flex flex-col">
