@@ -77,7 +77,7 @@ export default function CommandInput({
   const [input,      setInput]      = useState('')
   const [activeCmd,  setActiveCmd]  = useState<string | null>(null)
   const [isListening, setIsListening] = useState(false)
-  const recognitionRef = useRef<SpeechRecognition | null>(null)
+  const recognitionRef = useRef<any>(null)
 
   const isLocked = battlePhase !== 'idle'
   const isEnded  = battlePhase === 'victory' || battlePhase === 'defeat'
