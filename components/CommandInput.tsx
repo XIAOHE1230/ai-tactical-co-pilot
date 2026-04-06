@@ -125,7 +125,7 @@ export default function CommandInput({
       return
     }
 
-    const recognition: SpeechRecognition = new SpeechRecognition()
+    const recognition = new SpeechRecognition()
     recognition.lang              = 'zh-CN'
     recognition.continuous        = false   // 一段话后自动停止
     recognition.interimResults    = false   // 只要最终结果
@@ -134,7 +134,7 @@ export default function CommandInput({
     recognition.onend   = () => setIsListening(false)
     recognition.onerror = () => setIsListening(false)
 
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
+    recognition.onresult = (event: any) => {
       const transcript = event.results[0][0].transcript.trim()
       if (!transcript) return
       // 填入输入框，300ms 后自动执行
